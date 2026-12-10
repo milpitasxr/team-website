@@ -248,6 +248,32 @@ footer{padding:56px 0 26px}
   </div>
 </footer>
 
+<style>
+/* wide screens: grow the layout and type with the window instead of leaving empty sides */
+@media(min-width:1700px){
+ body{font-size:18px}
+ .col{max-width:min(86vw,3000px)}
+ .hg{max-width:min(94vw,3200px)}
+ .top{height:62px;padding:0 3vw}.brand{font-size:16px}.brand img{width:32px;height:32px}
+ .mono,.eye{font-size:13px}.top nav{gap:32px}
+ .hero h1{font-size:clamp(132px,8.6vw,320px)}
+ .hero p.l{font-size:clamp(19px,1.1vw,26px);max-width:34em}
+ .btn{min-height:54px;padding:0 28px;font-size:17px}
+ #globe{max-width:min(46vw,1300px)}
+ .story h2,.bot h2,.mars h2{font-size:clamp(68px,4.4vw,120px)}
+ .lead{font-size:clamp(28px,1.8vw,44px)}
+ .body p,.mg p:not(.big){font-size:clamp(16px,.95vw,21px)}
+ .stats{margin-top:80px}.st{padding:32px 30px}.st b{font-size:clamp(46px,3vw,80px)}
+ .fh h2{font-size:clamp(36px,2.2vw,56px)}
+ .row{padding:22px 6px;grid-template-columns:50px minmax(0,1fr) auto 32px}.row h3{font-size:clamp(42px,2.9vw,72px)}.row .it{font-size:clamp(18px,1.1vw,26px)}
+ .bot{height:min(94vh,1200px)}
+ .band{height:min(80vh,900px)}.band h2{font-size:clamp(60px,3.9vw,104px)}
+ .big{font-size:clamp(180px,11vw,320px)}
+ .sm h3{font-size:clamp(72px,4.6vw,120px)}.ss b{font-size:clamp(18px,1.1vw,26px)}.ss div{padding:30px 32px}
+ .spon h2{font-size:clamp(38px,2.5vw,60px)}.spon p.it{font-size:clamp(23px,1.4vw,32px)}
+ .fg a{font-size:17px}.word{font-size:clamp(190px,14vw,420px)}
+}
+</style>
 <script>
 {
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
