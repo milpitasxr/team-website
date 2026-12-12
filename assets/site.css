@@ -221,6 +221,11 @@ h1,h2,h3{text-transform:uppercase}
 .ledger .total{font-weight:600;border-bottom:0;border-top:var(--rule-bar) solid var(--color-rule-2)}
 
 .why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-xl) var(--gap-columns);align-items:start}
+.why-side{position:sticky;top:calc(4.5rem + var(--space-lg))}
+.why-side .robot{margin:var(--space-xl) 0 0}
+.why-side .robot canvas{width:100%;height:clamp(260px,26vw,380px);cursor:grab;touch-action:pan-y}
+.why-side .robot canvas:active{cursor:grabbing}
+.why-side .robot figcaption{margin-top:var(--space-sm);font-size:var(--text-sm);color:var(--color-muted)}
 .why p{color:var(--color-ink-2);max-width:46ch}
 .why p+p{margin-top:var(--space-md)}
 .why .big{font:800 var(--text-section)/0.98 var(--font-display);text-transform:uppercase;color:var(--color-ink);max-width:14ch}
@@ -231,6 +236,8 @@ h1,h2,h3{text-transform:uppercase}
   .tiers>div:nth-child(3){padding-left:0;border-left:0}
   .tiers>div:nth-child(n+3){border-top:var(--rule-hair) solid var(--color-rule)}
   .why,.vex-awards>div{grid-template-columns:minmax(0,1fr)}
+  .why-side{position:static}
+  .why-side .robot{margin-top:var(--space-lg)}
   .ledger>div{grid-template-columns:minmax(0,1fr);gap:var(--space-2xs)}
   .ledger .sum{text-align:left}
 }
