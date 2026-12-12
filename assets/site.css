@@ -97,10 +97,13 @@ h1,h2,h3{text-transform:uppercase}
 .tl strong{display:block;font-weight:600;color:var(--color-ink)}
 .tl p{color:var(--color-ink-2);margin-top:var(--space-2xs)}
 
-/* photographs: the team's own, printed in the ink */
-.photo{position:relative;isolation:isolate;margin:0;overflow:hidden;background:var(--color-paper);border-radius:var(--radius-card);outline:1px solid color-mix(in oklab,var(--color-ink) 8%,transparent);outline-offset:-1px}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.2);mix-blend-mode:multiply}
-.photo::before{content:"";position:absolute;inset:0;z-index:1;background:var(--color-ink);mix-blend-mode:lighten;pointer-events:none}
+/* photographs: the team's own, printed in the ink. The duotone is built from
+   luminance only (grayscale image over a paper field), never from blend modes
+   against the paper token — multiply/lighten invert in a dark browser and
+   wash every photo to a pale screen. */
+.photo{position:relative;isolation:isolate;margin:0;overflow:hidden;background:var(--color-paper-2);border-radius:var(--radius-card);outline:1px solid color-mix(in oklab,var(--color-ink) 14%,transparent);outline-offset:-1px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.14)}
+.sheet .photo img{filter:grayscale(1) contrast(1.14)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-columns)}
 .pair .photo{aspect-ratio:4/3}
 .pair img{object-position:center 40%}
@@ -309,3 +312,67 @@ h1,h2,h3{text-transform:uppercase}
   .sheet .cols-2,.sheet .cols-3{grid-template-columns:minmax(0,1fr)}
   .sheet .figures{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* mobile hardening: one-row nav, no overflow, bigger tap targets */
+@media (max-width:40rem){
+  .top .wrap{flex-wrap:nowrap;min-height:3.75rem;padding-block:0}
+  .nav{flex-wrap:nowrap;gap:var(--space-md);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav a{padding:var(--space-md) 0}
+  .brand b{font-size:1.15rem}
+  .hero{padding-block:var(--space-xl) var(--space-lg)}
+  .hero-bot canvas{height:clamp(200px,52vw,260px)}
+  .figures>div{padding-top:var(--space-md);padding-bottom:var(--space-md)}
+  .tbl{min-width:34rem}
+  .sheet{padding:var(--space-md)}
+  .sheet .tier{border-left:0;padding-left:0;margin-top:var(--space-lg)}
+}
+
+/* blog: index grid + readable posts, same ruled language */
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-lg) var(--gap-columns)}
+.blog-card{margin:0}
+.blog-card .photo{aspect-ratio:4/3}
+.blog-card h3{margin-top:var(--space-sm);font-size:var(--text-xl)}
+.blog-card p{margin-top:var(--space-xs);color:var(--color-ink-2);max-width:38ch}
+.blog-card time{display:block;margin-top:var(--space-2xs);font-size:var(--text-sm);color:var(--color-muted)}
+.post{max-width:44rem}
+.post p{color:var(--color-ink-2);font-size:var(--text-lg);line-height:1.6;max-width:65ch}
+.post p+p{margin-top:var(--space-md)}
+.post .photo{margin:var(--space-xl) 0}
+.post .photo img{aspect-ratio:auto}
+.post-lede{font-size:var(--text-lead)}
+@media (max-width:60rem){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:40rem){.blog-grid{grid-template-columns:minmax(0,1fr)}}
+/* sponsor logos: quiet row, legible in both schemes */
+.sponsor-wall{display:flex;flex-wrap:wrap;gap:var(--space-xl) var(--space-2xl);align-items:center;padding:var(--space-xl) 0;border-top:var(--rule-bar) solid var(--color-rule-2);border-bottom:var(--rule-hair) solid var(--color-rule)}
+.sponsor-wall figure{margin:0;text-align:center}
+.sponsor-wall img{height:44px;width:auto;max-width:180px;object-fit:contain;margin:0 auto}
+.sponsor-wall figcaption{margin-top:var(--space-xs);font-size:var(--text-sm);color:var(--color-muted)}
+@media (prefers-color-scheme:dark){
+  .sponsor-wall img{filter:invert(1) hue-rotate(180deg);opacity:.92}
+}
+
+/* fixes from rendered check: list markers, logo chips, tighter mobile nav */
+.steps,.parts,.tl,.sched,.rows{list-style:none}
+.steps{padding-left:0}
+.parts{padding-left:0}
+.tl{padding-left:0}
+.sched{padding-left:0}
+.sponsor-wall img{background:var(--color-paper);border:1px solid var(--color-rule);border-radius:8px;padding:8px 12px;box-sizing:content-box}
+@media (prefers-color-scheme:dark){
+  .sponsor-wall img{filter:none;opacity:1}
+}
+@media (max-width:40rem){
+  .brand b{font-size:1rem;letter-spacing:0}
+  .nav{gap:var(--space-sm)}
+  .top .wrap{gap:var(--space-sm)}
+}
+@media (max-width:22rem){
+  .brand b{display:none}
+}
+
+/* photos print in ink, come alive in colour on hover / focus / touch */
+.photo img{transition:filter .45s ease}
+.photo:hover img,.photo:focus-within img,.blog-card:hover img{filter:grayscale(0) contrast(1.02)}
+@media (hover:none){.photo img{filter:grayscale(.25) contrast(1.08)}}
+
+.photo{outline:1px solid color-mix(in oklab,var(--color-ink) 22%,transparent)}

@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
@@ -19,4 +19,17 @@
   --radius-card: 4px; --radius-pill: 4px; --rule-hair: 1px; --rule-bar: 2px;
   --shadow-card: none;
   --tracking-display: -0.015em; --display-weight: 800;
+}
+
+/* Dark mode exists for readers whose browser asks for it, but the site stays
+   on the original light sheet unless the device itself prefers dark. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: oklch(17% 0.045 260); --color-paper-2: oklch(20% 0.045 260); --color-paper-3: oklch(24% 0.045 260);
+    --color-ink: oklch(95% 0.008 250); --color-ink-2: oklch(89% 0.015 255); --color-muted: oklch(72% 0.020 250);
+    --color-rule: oklch(38% 0.035 258); --color-rule-2: oklch(78% 0.040 255);
+    --color-accent-deep: oklch(72% 0.145 125);
+    --color-focus: oklch(76% 0.145 125);
+    --color-slot: oklch(30% 0.05 258);
+  }
 }

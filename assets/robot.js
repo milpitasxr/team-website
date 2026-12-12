@@ -10,6 +10,7 @@
   const css = getComputedStyle(document.documentElement);
   const token = (n) => css.getPropertyValue(n).trim();
   const COLS = [token('--color-ink'), token('--color-ink-2'), token('--color-muted'), token('--color-rule-2')];
+  // Dark-mode tweak happens via tokens; nothing else needed here.
 
   const U = 30.2 / 999;
   const N = Math.floor(RAW.length / 10);
